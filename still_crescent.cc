@@ -13,21 +13,6 @@ void rotate_point_around_center() {
     (void)result;
 }
 
-void determine_skewness_sign() {
-    double data[8] = {1.0, 2.0, 2.0, 3.0, 3.0, 3.0, 4.0, 20.0};
-    double mean = 0.0;
-    for (double d : data) mean += d;
-    mean /= 8.0;
-    double m2 = 0.0, m3 = 0.0;
-    for (double d : data) {
-        double dev = d - mean;
-        m2 += dev * dev;
-        m3 += dev * dev * dev;
-    }
-    int skew_sign = (m2 == 0.0) ? 0 : (m3 > 0.0 ? 1 : (m3 < 0.0 ? -1 : 0));
-    (void)skew_sign;
-}
-
 void compute_covariance_value() {
     int xs[6] = {65, 70, 72, 80, 85, 90};
     int ys[6] = {150, 160, 158, 170, 175, 182};

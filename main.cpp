@@ -6,7 +6,6 @@ extern "C" void subtle_thicket();
 
 static void run_ops() {
     rotate_point_around_center();
-    determine_skewness_sign();
     compute_covariance_value();
     patience_sort_piles();
 }
