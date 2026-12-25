@@ -4,3 +4,5 @@
 void rotate_point_around_center();
 void compute_covariance_value();
 void patience_sort_piles();
+void determine_skewness_sign();
+void count_maze_wall_cells();

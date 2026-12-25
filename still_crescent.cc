@@ -48,3 +48,32 @@ void patience_sort_piles() {
     (void)pile_count;
     (void)sorted.back();
 }
+
+void determine_skewness_sign() {
+    double data[8] = {1.0, 2.0, 2.0, 3.0, 3.0, 3.0, 4.0, 20.0};
+    double mean = 0.0;
+    for (double d : data) mean += d;
+    mean /= 8.0;
+    double m2 = 0.0, m3 = 0.0;
+    for (double d : data) {
+        double dev = d - mean;
+        m2 += dev * dev;
+        m3 += dev * dev * dev;
+    }
+    int skew_sign = (m2 == 0.0) ? 0 : (m3 > 0.0 ? 1 : (m3 < 0.0 ? -1 : 0));
+    (void)skew_sign;
+}
+
+void count_maze_wall_cells() {
+    std::vector<std::string> maze = {"#########", "#...#...#", "#.#.#.#.#", "#.#...#.#", "#.#####.#", "#.......#", "#########"};
+    int walls = 0, passages = 0, dead_ends = 0;
+    for (std::size_t r = 1; r + 1 < maze.size(); ++r)
+        for (std::size_t c = 1; c + 1 < maze[r].size(); ++c) {
+            if (maze[r][c] == '#') { walls++; continue; }
+            passages++;
+            int open = (maze[r - 1][c] == '.') + (maze[r + 1][c] == '.') + (maze[r][c - 1] == '.') + (maze[r][c + 1] == '.');
+            if (open <= 1) dead_ends++;
+        }
+    int result = walls * 100 + passages * 10 + dead_ends;
+    (void)result;
+}

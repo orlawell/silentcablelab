@@ -8,6 +8,8 @@ static void run_ops() {
     rotate_point_around_center();
     compute_covariance_value();
     patience_sort_piles();
+    determine_skewness_sign();
+    count_maze_wall_cells();
 }
 
 int main() {
