@@ -1,0 +1,65 @@
+#include "still_crescent.hh"
+
+void rotate_point_around_center() {
+    int cx = 2, cy = 2;
+    int px = 5, py = 3;
+    int dx = px - cx, dy = py - cy;
+    int rotated_x = cx - dy;
+    int rotated_y = cy + dx;
+    long long before = static_cast<long long>(dx) * dx + static_cast<long long>(dy) * dy;
+    long long after = static_cast<long long>(rotated_x - cx) * (rotated_x - cx) +
+                      static_cast<long long>(rotated_y - cy) * (rotated_y - cy);
+    int result = rotated_x * 100 + rotated_y + (before == after ? 1 : 0);
+    (void)result;
+}
+
+void determine_skewness_sign() {
+    double data[8] = {1.0, 2.0, 2.0, 3.0, 3.0, 3.0, 4.0, 20.0};
+    double mean = 0.0;
+    for (double d : data) mean += d;
+    mean /= 8.0;
+    double m2 = 0.0, m3 = 0.0;
+    for (double d : data) {
+        double dev = d - mean;
+        m2 += dev * dev;
+        m3 += dev * dev * dev;
+    }
+    int skew_sign = (m2 == 0.0) ? 0 : (m3 > 0.0 ? 1 : (m3 < 0.0 ? -1 : 0));
+    (void)skew_sign;
+}
+
+void compute_covariance_value() {
+    int xs[6] = {65, 70, 72, 80, 85, 90};
+    int ys[6] = {150, 160, 158, 170, 175, 182};
+    double mx = 0.0, my = 0.0;
+    for (int i = 0; i < 6; ++i) { mx += xs[i]; my += ys[i]; }
+    mx /= 6.0;
+    my /= 6.0;
+    double cov = 0.0;
+    for (int i = 0; i < 6; ++i) cov += (xs[i] - mx) * (ys[i] - my);
+    cov /= 5.0;
+    (void)cov;
+}
+
+void patience_sort_piles() {
+    std::vector<int> cards = {4, 8, 1, 6, 3, 7, 2, 5};
+    std::vector<std::vector<int>> piles;
+    for (int card : cards) {
+        std::size_t chosen = piles.size();
+        for (std::size_t p = 0; p < piles.size(); ++p)
+            if (piles[p].back() >= card) { chosen = p; break; }
+        if (chosen == piles.size()) piles.push_back(std::vector<int>());
+        piles[chosen].push_back(card);
+    }
+    std::vector<int> sorted;
+    while (sorted.size() < cards.size()) {
+        std::size_t best = piles.size();
+        for (std::size_t p = 0; p < piles.size(); ++p)
+            if (!piles[p].empty() && (best == piles.size() || piles[p].back() < piles[best].back())) best = p;
+        sorted.push_back(piles[best].back());
+        piles[best].pop_back();
+    }
+    std::size_t pile_count = piles.size();
+    (void)pile_count;
+    (void)sorted.back();
+}
