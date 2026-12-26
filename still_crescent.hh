@@ -8,3 +8,5 @@ void determine_skewness_sign();
 void count_maze_wall_cells();
 void invert_modulo_prime_by_fermat();
 void longest_repeating_char_replacement();
+void check_diagonal_matrix();
+void soundex_encode_name();

@@ -109,3 +109,34 @@ void longest_repeating_char_replacement() {
     }
     (void)best;
 }
+
+void check_diagonal_matrix() {
+    int m[4][4] = {{5, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, -3, 0}, {0, 0, 0, 7}};
+    bool diagonal = true;
+    int nonzero_diagonal = 0;
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j) {
+            if (i != j && m[i][j] != 0) diagonal = false;
+            if (i == j && m[i][j] != 0) nonzero_diagonal++;
+        }
+    int result = diagonal ? nonzero_diagonal : -1;
+    (void)result;
+}
+
+void soundex_encode_name() {
+    std::string name = "Rupert";
+    const std::string codes = "01230120022455012623010202";
+    std::string code;
+    char prev = '0';
+    for (std::size_t i = 0; i < name.size() && code.size() < 4; ++i) {
+        char c = name[i];
+        if (c >= 'a' && c <= 'z') c = static_cast<char>(c - 32);
+        if (c < 'A' || c > 'Z') continue;
+        char digit = codes[static_cast<std::size_t>(c - 'A')];
+        if (code.empty()) code.push_back(c);
+        else if (digit != '0' && digit != prev) code.push_back(digit);
+        if (c != 'H' && c != 'W') prev = digit;
+    }
+    while (code.size() < 4) code.push_back('0');
+    (void)code;
+}

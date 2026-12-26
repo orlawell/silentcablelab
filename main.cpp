@@ -12,6 +12,8 @@ static void run_ops() {
     count_maze_wall_cells();
     invert_modulo_prime_by_fermat();
     longest_repeating_char_replacement();
+    check_diagonal_matrix();
+    soundex_encode_name();
 }
 
 int main() {
