@@ -10,6 +10,8 @@ static void run_ops() {
     patience_sort_piles();
     determine_skewness_sign();
     count_maze_wall_cells();
+    invert_modulo_prime_by_fermat();
+    longest_repeating_char_replacement();
 }
 
 int main() {
